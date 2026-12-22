@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayEase | Hotel Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>StayEase<small>HOTEL MANAGEMENT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="rooms"><span>▤</span> Rooms</button>
+        <button class="nav-link" data-page="bookings"><span>▣</span> Bookings</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> Customers</button>
+        <button class="nav-link" data-page="payments"><span>◈</span> Payments</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Manage your hotel operations with ease.</p></div>
+        <div class="profile"><div class="avatar">MP</div><div><strong>Hotel Admin</strong><small>Administrator</small></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="top-avatar">MP</div></div>
+      </header>
+      <section class="page-wrap">
+        <div class="page-heading">
+          <div><p class="eyebrow">HOTEL OVERVIEW</p><h1 id="pageTitle">Good morning, Admin <span>✦</span></h1><p class="subheading" id="pageSubtitle">Here’s what’s happening at your hotel today.</p></div>
+          <button class="primary-btn" id="quickAdd">＋ New booking</button>
+        </div>
+
+        <section class="page active" id="page-dashboard">
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total rooms</span><span class="stat-icon violet">▤</span></div><strong id="totalRooms">0</strong><small>Rooms in your property</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Available rooms</span><span class="stat-icon green">✓</span></div><strong id="availableRooms">0</strong><small>Ready for new guests</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Occupied rooms</span><span class="stat-icon orange">⌂</span></div><strong id="occupiedRooms">0</strong><small>Currently checked in</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Active bookings</span><span class="stat-icon blue">▣</span></div><strong id="activeBookings">0</strong><small>Upcoming and ongoing</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel occupancy-panel"><div class="panel-head"><div><h2>Room availability</h2><p>Current room status overview</p></div><span class="soft-pill">Live overview</span></div><div class="occupancy-content"><div class="donut" id="donut"><div><strong id="occupancyPercent">0%</strong><small>Occupied</small></div></div><div class="legend"><div><i class="dot green-dot"></i><span>Available</span><b id="legendAvailable">0</b></div><div><i class="dot orange-dot"></i><span>Occupied</span><b id="legendOccupied">0</b></div><div><i class="dot grey-dot"></i><span>Maintenance</span><b id="legendMaintenance">0</b></div></div></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Quick actions</h2><p>Common hotel operations</p></div></div><div class="quick-actions"><button data-action="booking"><span>＋</span><div><b>Create booking</b><small>Reserve a room for a guest</small></div><i>›</i></button><button data-action="room"><span>▤</span><div><b>Add a room</b><small>Update your room inventory</small></div><i>›</i></button><button data-action="customer"><span>♙</span><div><b>Add customer</b><small>Register a new guest</small></div><i>›</i></button></div></article>
+          </div>
+          <article class="panel table-panel"><div class="panel-head"><div><h2>Recent bookings</h2><p>Latest reservations at your property</p></div><button class="text-btn" data-goto="bookings">View all bookings →</button></div><div class="table-wrap"><table><thead><tr><th>GUEST</th><th>ROOM</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recentBookings"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-rooms">
+          <div class="section-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-room-filter="All">All rooms</button><button class="filter-tab" data-room-filter="Available">Available</button><button class="filter-tab" data-room-filter="Occupied">Occupied</button><button class="filter-tab" data-room-filter="Maintenance">Maintenance</button></div><button class="primary-btn" id="addRoomBtn">＋ Add room</button></div>
+          <div class="room-grid" id="roomGrid"></div>
+        </section>
+
+        <section class="page" id="page-bookings">
+          <div class="section-toolbar"><div class="search-wrap"><span>⌕</span><input id="bookingSearch" placeholder="Search guest or booking ID..."></div><button class="primary-btn" id="addBookingBtn">＋ New booking</button></div>
+          <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>BOOKING ID</th><th>GUEST</th><th>ROOM</th><th>CHECK-IN</th><th>CHECK-OUT</th><th>AMOUNT</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="bookingRows"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-customers">
+          <div class="section-toolbar"><div class="search-wrap"><span>⌕</span><input id="customerSearch" placeholder="Search customer..."></div><button class="primary-btn" id="addCustomerBtn">＋ Add customer</button></div>
+          <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>TOTAL BOOKINGS</th><th>ACTIONS</th></tr></thead><tbody id="customerRows"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-payments">
+          <div class="stats-grid payment-stats"><article class="stat-card"><div class="stat-top"><span>Total collected</span><span class="stat-icon green">₹</span></div><strong id="totalCollected">₹0</strong><small>Payments marked as paid</small></article><article class="stat-card"><div class="stat-top"><span>Pending payments</span><span class="stat-icon orange">◷</span></div><strong id="pendingAmount">₹0</strong><small>Awaiting payment</small></article></div>
+          <article class="panel table-panel"><div class="panel-head"><div><h2>Payment records</h2><p>Booking payment summary</p></div></div><div class="table-wrap"><table><thead><tr><th>BOOKING</th><th>GUEST</th><th>ROOM</th><th>AMOUNT</th><th>PAYMENT STATUS</th><th>ACTION</th></tr></thead><tbody id="paymentRows"></tbody></table></div></article>
+        </section>
+      </section>
+      <footer>© <span id="year"></span> StayEase Hotel Management <span>•</span> Simple operations, better stays.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div><p class="eyebrow">STAYEASE WORKSPACE</p><h2 id="modalTitle">Create booking</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save details</button></div></form></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
